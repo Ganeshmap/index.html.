@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment Successful</title>
+  <style>
+    body { text-align:center; font-family: Arial; padding:50px; }
+    .spinner { 
+      border: 6px solid #f3f3f3; 
+      border-top: 6px solid #4CAF50; 
+      border-radius: 50%; 
+      width: 50px; 
+      height: 50px; 
+      animation: spin 1s linear infinite; 
+      margin: 20px auto;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <h2>Payment Successful!</h2>
+  <p>Please wait, redirecting to map in <span id="countdown">5</span> seconds...</p>
+  <div class="spinner"></div>
+
+  <script>
+    // Disable back button
+    history.pushState(null, null, location.href);
+    window.addEventListener('popstate', function() {
+      history.pushState(null, null, location.href);
+    });
+
+    // Countdown and redirect
+    var seconds = 5;
+    var countdown = document.getElementById("countdown");
+
+    var interval = setInterval(function() {
+      seconds--;
+      countdown.textContent = seconds;
+      if(seconds <= 0){
+        clearInterval(interval);
+        window.location.href = "https://www.google.com/maps/d/u/0/viewer?mid=12iY7uPlWHPWwFVpx962NflPF3CowFcg&usp=sharing"; // Make sure this link is public
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
